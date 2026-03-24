@@ -1,0 +1,16 @@
+FROM cowell-images.tencentcloudcr.com/cowellpi/java-1.8.242:v0.15-arthas
+
+# 创建应用目录和用户
+WORKDIR /app
+
+# 从构建阶段复制 jar 文件
+COPY ./target/spring-echo-server-1.0.0.jar app.jar
+
+# 暴露端口
+EXPOSE 8080
+
+# 设置 JVM 参数
+ENV JAVA_OPTS="-Xms256m -Xmx512m -XX:+UseG1GC"
+
+# 启动应用
+ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -Djava.security.egd=file:/dev/./urandom -jar app.jar"]

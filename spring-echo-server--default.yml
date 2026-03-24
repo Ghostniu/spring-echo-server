@@ -1,0 +1,32 @@
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  annotations:
+    kubernetes.io/ingress.class: test
+    nginx.ingress.kubernetes.io/proxy-body-size: 100m
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+  name: spring-echo-server--default
+  namespace: gaojihealth-testing
+spec:
+  rules:
+  - host: spring-echo-test.gaojihealth.cn
+    http:
+      paths:
+      - backend:
+          serviceName: spring-echo-server
+          servicePort: 80
+        path: /
+  - host: spring-echo-test.cowellhealth.com
+    http:
+      paths:
+      - backend:
+          serviceName: spring-echo-server
+          servicePort: 80
+        path: /
+  tls:
+  - hosts:
+    - spring-echo-test.gaojihealth.cn
+    secretName: gaojihealth-cn-tls
+  - hosts:
+    - spring-echo-test.cowellhealth.com
+    secretName: cowellhealth-com-tls
