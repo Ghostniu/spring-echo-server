@@ -1,8 +1,11 @@
 # 多阶段构建 - 第一阶段：构建应用
-FROM maven:3.8.6-openjdk-8 AS builder
+FROM m.daocloud.io/docker.io/library/maven:3.8.6-openjdk-8 AS builder
 
 # 设置工作目录
 WORKDIR /app
+
+# 注入阿里云 Maven 镜像配置（国内 CI 环境必要）
+COPY settings.xml /root/.m2/settings.xml
 
 # 复制 pom.xml 并下载依赖（利用 Docker 缓存）
 COPY pom.xml .
@@ -15,7 +18,7 @@ COPY src ./src
 RUN mvn clean package -DskipTests
 
 # 第二阶段：运行应用
-FROM openjdk:8-jre-slim
+FROM m.daocloud.io/docker.io/library/openjdk:8-jre-slim
 
 # 设置时区
 ENV TZ=Asia/Shanghai
